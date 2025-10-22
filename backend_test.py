@@ -83,10 +83,11 @@ class ANAMBackendTester:
     def test_user_registration(self):
         """Test user registration for both seeker and helper"""
         
-        # Register seeker
+        # Register seeker with timestamp to ensure uniqueness
+        timestamp = int(time.time())
         seeker_data = {
             "name": "Marie Dubois",
-            "email": "marie.dubois@example.com",
+            "email": f"marie.dubois.{timestamp}@example.com",
             "password": "SecurePass123!",
             "phone": "+33123456789",
             "user_type": "seeker"
