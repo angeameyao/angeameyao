@@ -98,6 +98,7 @@ class ANAMBackendTester:
         if success and "access_token" in response and "user" in response:
             self.seeker_token = response["access_token"]
             self.seeker_id = response["user"]["id"]
+            self.seeker_email = seeker_data["email"]
             self.log_test("Seeker registration", True, f"User ID: {self.seeker_id}")
         else:
             self.log_test("Seeker registration", False, f"Failed: {response}")
