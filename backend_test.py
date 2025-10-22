@@ -159,8 +159,12 @@ class ANAMBackendTester:
     
     def test_invalid_login(self):
         """Test login with invalid credentials"""
+        if not hasattr(self, 'seeker_email'):
+            self.log_test("Invalid login rejection", False, "No seeker email available")
+            return
+            
         invalid_data = {
-            "email": f"marie.dubois.{timestamp}@example.com",
+            "email": self.seeker_email,
             "password": "WrongPassword"
         }
         
