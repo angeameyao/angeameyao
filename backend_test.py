@@ -140,8 +140,12 @@ class ANAMBackendTester:
     
     def test_user_login(self):
         """Test user login"""
+        if not hasattr(self, 'seeker_email'):
+            self.log_test("User login", False, "No seeker email available")
+            return
+            
         login_data = {
-            "email": f"marie.dubois.{timestamp}@example.com",
+            "email": self.seeker_email,
             "password": "SecurePass123!"
         }
         
