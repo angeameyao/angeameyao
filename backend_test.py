@@ -106,7 +106,7 @@ class ANAMBackendTester:
         # Register helper
         helper_data = {
             "name": "Jean Martin",
-            "email": "jean.martin@example.com", 
+            "email": f"jean.martin.{timestamp}@example.com", 
             "password": "HelperPass456!",
             "phone": "+33987654321",
             "user_type": "helper"
