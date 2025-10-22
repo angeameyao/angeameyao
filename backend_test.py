@@ -155,7 +155,7 @@ class ANAMBackendTester:
     def test_invalid_login(self):
         """Test login with invalid credentials"""
         invalid_data = {
-            "email": "marie.dubois@example.com",
+            "email": f"marie.dubois.{timestamp}@example.com",
             "password": "WrongPassword"
         }
         
