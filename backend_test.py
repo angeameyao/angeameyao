@@ -141,7 +141,7 @@ class ANAMBackendTester:
     def test_user_login(self):
         """Test user login"""
         login_data = {
-            "email": "marie.dubois@example.com",
+            "email": f"marie.dubois.{timestamp}@example.com",
             "password": "SecurePass123!"
         }
         
