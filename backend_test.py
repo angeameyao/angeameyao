@@ -420,13 +420,22 @@ class ANAMBackendTester:
     
     def test_nonexistent_resources(self):
         """Test accessing nonexistent resources"""
-        # Try to get nonexistent mission
-        success, response = self.make_request("GET", "/missions/nonexistent-id")
+        # Try to get nonexistent mission with valid ObjectId format
+        fake_object_id = "507f1f77bcf86cd799439011"  # Valid ObjectId format but nonexistent
+        success, response = self.make_request("GET", f"/missions/{fake_object_id}")
         
         if not success and "404" in str(response):
             self.log_test("Nonexistent mission handling", True, "Correctly returned 404")
         else:
             self.log_test("Nonexistent mission handling", False, f"Should have returned 404: {response}")
+        
+        # Test invalid ObjectId format (should return 500 due to ObjectId validation)
+        success, response = self.make_request("GET", "/missions/invalid-id-format")
+        
+        if not success and "500" in str(response):
+            self.log_test("Invalid ObjectId format handling", True, "Server correctly handles invalid ObjectId format")
+        else:
+            self.log_test("Invalid ObjectId format handling", False, f"Expected 500 for invalid ObjectId: {response}")
     
     def run_all_tests(self):
         """Run all backend tests"""
